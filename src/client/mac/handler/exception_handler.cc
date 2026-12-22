@@ -621,6 +621,10 @@ void* ExceptionHandler::WaitForMessage(void* exception_handler_class) {
         if (gBreakpadAllocator)
           gBreakpadAllocator->Protect();
 #endif
+
+        // Nobody else resumes the threads if we forward the exception, and a
+        // signal handler could never run on the suspended crashing thread.
+        self->ResumeThreads();
         }
         // Pass along the exception to the server, which will setup the
         // message and call catch_exception_raise() and put the return
